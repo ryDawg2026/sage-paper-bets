@@ -107,7 +107,7 @@ async function settle(b) {
   if (!m) return false; b.last_checked = iso(now());
   const res = m.result, done = ['finalized', 'settled'].includes(m.status);
   if (!done || !res) { b.settle_note = `waiting for Kalshi: status ${m.status}${res ? ', result ' + res : ''}`; return false; }
-  b.result = res; b.kalshi_status = m.status; b.settled_at = iso(now());
+  delete b.settle_note; b.result = res; b.kalshi_status = m.status; b.settled_at = iso(now());
   b.expiration_value = num(m.expiration_value); b.kalshi_open_ref = num(m.floor_strike);
   if (res !== 'yes' && res !== 'no') { L.balance = r4(L.balance + b.amount_bet); b.status = 'void'; b.pnl = 0; b.reason = 'Kalshi result ' + res + ': stake returned'; }
   else { const won = (res === 'yes') === (b.side === 'YES'); b.status = won ? 'won' : 'lost'; b.payout = won ? b.contracts : 0;
