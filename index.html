@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sage's Paper Bets · Kalshi BTC 15-min (simulation)</title>
+<style>
+:root{--bg:#1c1612;--card:#2a211b;--card2:#342921;--line:#4d3d31;--tx:#fdf3e8;--mut:#c9b8a8;--up:#2fd18b;--dn:#ff5d73;--acc:#ffa63d;--blue:#7cc4e8;--shadow:0 6px 22px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:radial-gradient(1200px 500px at 15% -10%,rgba(255,166,61,.08),transparent 60%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:22px;margin:0}h1 span{color:var(--acc)}.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);animation:rise .6s both}
+.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mut)}.pill.paper{color:#ffd48a;border-color:rgba(255,212,138,.5)}.pill.ok{color:var(--up);border-color:rgba(47,209,139,.5)}.pill.bad{color:var(--dn);border-color:rgba(255,93,115,.5)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.stat .k{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.stat small{display:block;color:var(--mut);font-size:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}.acc{color:var(--acc)}.mut{color:var(--mut)}
+.read{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.av{font-size:34px;line-height:1}
+.dir{display:inline-block;font-weight:800;padding:2px 10px;border-radius:99px}.dir.UP{background:rgba(47,209,139,.15);color:var(--up)}.dir.DOWN{background:rgba(255,93,115,.15);color:var(--dn)}
+ul.why{margin:6px 0 0 18px;padding:0}ul.why li{margin:2px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid rgba(77,61,49,.6);vertical-align:top}td small{display:block;color:var(--mut);font-size:11.5px}
+tr.won td:first-child{box-shadow:inset 3px 0 var(--up)}tr.lost td:first-child{box-shadow:inset 3px 0 var(--dn)}tr.pending td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.cd{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+details.how{font-size:13.5px;color:#efe2d4}details.how summary{cursor:pointer;color:var(--mut);font-size:13px;letter-spacing:.06em;text-transform:uppercase}details.how li{margin:4px 0}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:16px 0 30px}
+</style></head><body><div class="wrap">
+<header><div><h1>🧪 Sage's <span>Paper Bets</span></h1><div class="sub">Sage's 10-minute read on Kalshi's 15-minute Bitcoin up/down market, bet on paper at the real ask and graded by Kalshi's real result.</div></div>
+<div><span class="pill paper">SIMULATION ONLY · no money, no keys, no orders</span> <span class="pill" id="live">loading…</span></div></header>
+
+<div class="card"><h2>💰 Scoreboard</h2><div class="stats" id="stats"><div class="stat"><div class="k">Balance</div><div class="v">—</div></div></div></div>
+
+<div class="card"><h2>⏱️ This window</h2><div class="stats">
+<div class="stat"><div class="k">Next bet (Sage's 10-min call)</div><div class="cd" id="cdBet">--:--</div><small id="atBet"></small></div>
+<div class="stat"><div class="k">Window ends</div><div class="cd" id="cdEnd">--:--</div><small id="atEnd"></small></div>
+<div class="stat"><div class="k">Logger</div><div class="v" style="font-size:18px" id="hb">—</div><small id="hbs"></small></div></div></div>
+
+<div class="card"><h2>🧭 Sage's latest 10-minute read</h2><div id="read" class="mut">No read yet: the first one comes at the next 10-minute mark.</div></div>
+
+<div class="card"><h2>📒 Bet history (Pacific time)</h2><div class="tw"><table><thead><tr>
+<th>Time (PT)</th><th>Market</th><th>Call → side</th><th>Bet</th><th>Entry & payout</th><th>Result</th><th>P/L</th><th>Accuracy</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="mut">No bets yet.</td></tr></tbody></table></div></div>
+
+<div class="card"><details class="how"><summary>How this works (plain words)</summary><ul id="how">
+<li><b>The market:</b> Kalshi's “BTC price up in next 15 mins?” (series KXBTC15M). Kalshi has no 10-minute Bitcoin market, so Sage bets the <i>current</i> 15-minute window at its 10-minute mark. It settles YES if Kalshi's CF Benchmarks BRTI 60-second average at the close is at least the one at the open.</li>
+<li><b>The call:</b> exactly Pulse Board 4's Sage at minute 10, using that board's own code on Coinbase 1-minute candles. UP buys YES, DOWN buys NO.</li>
+<li><b>The price:</b> Kalshi's real public ask for that side at that moment (whole contracts, capped at the size shown at that ask). Times are when the logger actually read the quote, usually a few seconds after 10:00.</li>
+<li><b>Stake:</b> flat $5 per bet, or the whole balance if it's under $5. The $5 covers contracts plus fee. Started at $50 when this page launched; nothing was backfilled.</li>
+<li><b>Fee:</b> Kalshi's taker fee, round up(M × 0.07 × contracts × price × (1 − price)) to $0.0001, from the July 7, 2026 fee schedule, with M from Kalshi's public series data.</li>
+<li><b>Payout multiplier:</b> what $1 staked returns if the bet wins. Gross = 1 ÷ entry price. Net = contracts ÷ (cost + fee).</li>
+<li><b>Accuracy:</b> was Sage's direction right by Kalshi's official result, how far price moved from Sage's call price (Coinbase) to Kalshi's settlement value (BRTI), and Kalshi's own open-to-close move. When Sage's read includes his “roughly N% chance” estimate, the error is a Brier score (0 is perfect, 1 is worst). Sage doesn't forecast a size of move, so none is scored.</li>
+<li><b>Honest gaps:</b> Sage reads Coinbase, but Kalshi settles on CF Benchmarks' index, so they can disagree on close calls. A real order could fill at a different price or size. If the logger misses a window or data is unavailable, the bet is skipped or left pending with the reason. Nothing is invented.</li></ul></details></div>
+<footer>Sage's Paper Bets · Kalshi public market data + Coinbase public candles · an independent hobby project, not affiliated with Kalshi or any exchange · not advice.</footer>
+</div>
+<script>
+(function(){'use strict';
+var RAW='https://raw.githubusercontent.com/ryDawg2026/sage-paper-bets/ledger/ledger.json',API='https://api.github.com/repos/ryDawg2026/sage-paper-bets/contents/ledger.json?ref=ledger';
+var L=null,Q=900;function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function usd(x,d){return isFinite(x)?(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}):'—'}
+function sgn(x){return isFinite(x)?(x>=0?'+':'−')+'$'+Math.abs(x).toFixed(2):'—'}
+var PT=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
+var PTs=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});
+function pt(s){return s?PT.format(new Date(s))+' PT':'—'}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+function load(){return fetch(RAW+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch(API,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(d){L=d;paint()}).catch(function(){$('live').textContent='ledger unavailable, retrying';$('live').className='pill bad'})}
+function paint(){if(!L)return;var B=L.bets||[],res=B.filter(function(b){return b.status==='won'||b.status==='lost'}),w=res.filter(function(b){return b.status==='won'}).length,placed=B.filter(function(b){return b.amount_bet}),pend=B.filter(function(b){return b.status==='pending'});
+ var acc=res.filter(function(b){return b.accuracy&&b.accuracy.direction_right}).length,mult=placed.length?placed.reduce(function(s,b){return s+b.multiplier_net},0)/placed.length:NaN,multG=placed.length?placed.reduce(function(s,b){return s+b.multiplier_gross},0)/placed.length:NaN;
+ var pendAmt=pend.reduce(function(s,b){return s+b.amount_bet},0),pnl=res.reduce(function(s,b){return s+b.pnl},0),br=res.filter(function(b){return b.accuracy&&b.accuracy.confidence_error!=null});
+ var net=L.balance+pendAmt-L.bankroll_start;
+ function st(k,v,s,c){return '<div class="stat"><div class="k">'+k+'</div><div class="v '+(c||'')+'">'+v+'</div><small>'+s+'</small></div>'}
+ $('stats').innerHTML=st('Balance',usd(L.balance),(pend.length?usd(pendAmt)+' riding on '+pend.length+' open bet'+(pend.length>1?'s':'')+' · ':'')+'started at '+usd(L.bankroll_start,0)+' on '+pt(L.started_at),'')
+ +st('Settled P/L',sgn(pnl),'net vs start incl. open stakes: '+sgn(net),pnl>0?'up':pnl<0?'dn':'')
+ +st('Wins – losses',w+' – '+(res.length-w),res.length?'win rate '+Math.round(w/res.length*100)+'% of '+res.length+' settled':'no settled bets yet','')
+ +st('Direction accuracy',res.length?Math.round(acc/res.length*100)+'%':'—',acc+' right of '+res.length+' resolved (Kalshi result)','')
+ +st('Avg payout multiplier',isFinite(mult)?mult.toFixed(2)+'×':'—',isFinite(multG)?'per $1 staked, net of fees (gross '+multG.toFixed(2)+'×) over '+placed.length+' bets':'no bets yet','')
+ +st('Confidence error',br.length?(br.reduce(function(s,b){return s+b.accuracy.confidence_error},0)/br.length).toFixed(3):'—',br.length?'avg Brier over '+br.length+' bets with a % estimate':'needs a settled bet with Sage\'s % estimate','');
+ var r=L.latest_read;if(r){$('read').innerHTML='<div class="read"><div class="av">🦉</div><div><b>Sage</b> · window '+PTs.format(new Date(r.window_open_ts*1000))+'–'+PTs.format(new Date((r.window_open_ts+Q)*1000))+' PT · call at '+pt(r.call_at)
+  +'<div style="margin:6px 0"><span class="dir '+r.dir+'">'+(r.dir==='UP'?'▲ UP':'▼ DOWN')+'</span> <span class="mut">'+esc(r.lean_word)+' (score '+r.lean_score+') · BTC '+usd(r.btc_at_call)+' vs round open '+usd(r.sage_open_ref)+' (Coinbase)'+(r.strike_chance_for_call!=null?' · his estimate: '+Math.round(r.strike_chance_for_call*100)+'% chance he\'s right':'')+'</span></div>'
+  +'<ul class="why">'+(r.why||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(r.against&&r.against.length?'<li class="mut">Against: '+esc(r.against[0])+'</li>':'')+'</ul></div></div>'}
+ var rows=B.slice().reverse().map(function(b){var cls=b.status;
+  if(b.status==='skipped')return '<tr class="skipped"><td>'+pt(b.placed_at||b.call_at)+'</td><td>'+esc(b.ticker||'—')+'</td><td>'+(b.dir?'<span class="dir '+b.dir+'">'+b.dir+'</span>':'—')+'</td><td colspan="5" class="mut">Skipped: '+esc(b.reason)+'</td></tr>';
+  var a=b.accuracy||{},res=b.status==='pending'?'<span class="acc">⏳ pending</span><small>'+esc(b.settle_note||'waiting for the window to close')+'</small>':b.status==='won'?'<span class="up">✅ won</span><small>Kalshi: '+esc(b.result).toUpperCase()+'</small>':b.status==='lost'?'<span class="dn">❌ lost</span><small>Kalshi: '+esc(b.result).toUpperCase()+'</small>':esc(b.status)+'<small>'+esc(b.reason||'')+'</small>';
+  var accTxt=b.status==='pending'?'<span class="mut">after settlement</span>':(a.direction_right===true?'<span class="up">✔ direction right</span>':a.direction_right===false?'<span class="dn">✘ direction wrong</span>':'—')
+   +'<small>call '+usd(b.read&&b.read.btc_at_call)+' → settle '+usd(b.expiration_value)+': '+(a.move_from_call_usd!=null?sgn(a.move_from_call_usd).replace('$','$')+' ('+(a.move_from_call_pct>=0?'+':'')+a.move_from_call_pct.toFixed(3)+'%)':'—')+'</small>'
+   +'<small>Kalshi window move: '+(a.official_window_move_usd!=null?sgn(a.official_window_move_usd):'—')+(a.coinbase_direction?' · Coinbase said '+a.coinbase_direction:'')+'</small>'
+   +(a.confidence_error!=null?'<small>est. '+Math.round(b.read.strike_chance_for_call*100)+'% · Brier '+a.confidence_error.toFixed(3)+'</small>':'');
+  return '<tr class="'+cls+'"><td>'+pt(b.placed_at)+'<small>call '+PTs.format(new Date(b.call_at))+' · +'+b.lag_after_call_s+'s</small></td><td>'+esc(b.ticker)+'<small>BTC 15 min</small></td>'
+  +'<td><span class="dir '+b.dir+'">'+b.dir+'</span> → buy <b>'+b.side+'</b></td>'
+  +'<td><b>'+usd(b.amount_bet)+'</b><small>'+b.contracts+' × '+usd(b.entry_price,3)+' + fee '+usd(b.fee,4)+'</small></td>'
+  +'<td>'+usd(b.entry_price,3)+'<small>pays '+b.multiplier_gross.toFixed(2)+'× gross · '+b.multiplier_net.toFixed(2)+'× net per $1</small><small>max payout '+usd(b.payout_if_win)+'</small></td>'
+  +'<td>'+res+'</td><td class="'+(b.pnl>0?'up':b.pnl<0?'dn':'')+'"><b>'+(b.pnl!=null?sgn(b.pnl):'—')+'</b>'+(b.balance_after!=null?'<small>bal '+usd(b.balance_after)+'</small>':'')+'</td><td>'+accTxt+'</td></tr>'}).join('');
+ $('rows').innerHTML=rows||'<tr><td colspan="8" class="mut">No bets yet: the first one comes at the next 10-minute mark.</td></tr>';
+ var hb=L.runner&&L.runner.heartbeat?Date.now()-Date.parse(L.runner.heartbeat):NaN;
+ $('hb').innerHTML=isFinite(hb)&&hb<20*60e3?'<span class="up">● running</span>':'<span class="dn">● quiet</span>';$('hbs').textContent='last ledger update '+pt(L.updated_at);
+ $('live').textContent=isFinite(hb)&&hb<20*60e3?'logger live':'logger quiet';$('live').className='pill '+(isFinite(hb)&&hb<20*60e3?'ok':'bad')}
+function clock(){var t=Date.now()/1000,W=Math.floor(t/Q)*Q,bet=W+600>t?W+600:W+Q+600;$('cdBet').textContent=mmss(bet-t);$('atBet').textContent='at '+PTs.format(new Date(bet*1000))+' PT';$('cdEnd').textContent=mmss(W+Q-t);$('atEnd').textContent='at '+PTs.format(new Date((W+Q)*1000))+' PT'}
+load();setInterval(load,30000);clock();setInterval(clock,1000)})();
+</script></body></html>
