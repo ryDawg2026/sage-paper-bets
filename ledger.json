@@ -4,16 +4,89 @@
  "started_at": "2026-12-05T17:38:18.000Z",
  "started_ts": 1796492298,
  "bankroll_start": 50,
- "balance": 50,
+ "balance": 45.0656,
  "stake_rule": "Flat $5 per bet (or the whole balance if under $5), whole contracts only, bought at Kalshi's real ask at Sage's 10-minute call; the stake covers price + taker fee.",
  "fee_model": "Kalshi taker fee from the July 7, 2026 fee schedule: round up(M x 0.07 x C x P x (1-P)) to $0.0001, M = series fee_multiplier from Kalshi's public series data. No settlement fee.",
- "bets": [],
- "latest_read": null,
- "fee_multiplier": null,
+ "bets": [
+  {
+   "window_open_ts": 1796491800,
+   "ticker": "KXBTC15M-26DEC051245-45",
+   "title": "BTC price up in next 15 mins?",
+   "side": "YES",
+   "dir": "UP",
+   "call_at": "2026-12-05T17:40:00.000Z",
+   "placed_at": "2026-12-05T17:40:11.000Z",
+   "lag_after_call_s": 11,
+   "read": {
+    "window_open_ts": 1796491800,
+    "call_at": "2026-12-05T17:40:00.000Z",
+    "dir": "UP",
+    "lean_score": 0.008,
+    "lean_word": "a very slight lean",
+    "why": [
+     "Price is $718 above the 1-hour VWAP ($43,606), the average price weighted by volume — recent buyers are in profit",
+     "5-minute average is $203 above the 20-minute one (+0.461%), so the short trend points UP"
+    ],
+    "against": [
+     "RSI is 63 (neither stretched)"
+    ],
+    "btc_at_call": 44324,
+    "sage_open_ref": 44328.72,
+    "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
+    "strike_reading": "Price is $5 below the strike with 5:00 left: that is 0.0× the typical swing left (~$398) and 0.0 ATRs, so roughly a 50% chance of finishing below it (my rough estimate)",
+    "strike_chance_for_call": 0.5
+   },
+   "kalshi_open_ref": 44330,
+   "quote": {
+    "yes_bid": 0.59,
+    "yes_ask": 0.6,
+    "no_bid": 0.4,
+    "no_ask": 0.41,
+    "side_ask_size": 3769.14
+   },
+   "status": "pending",
+   "contracts": 8,
+   "entry_price": 0.6,
+   "cost": 4.8,
+   "fee": 0.1344,
+   "amount_bet": 4.9344,
+   "payout_if_win": 8,
+   "multiplier_gross": 1.6667,
+   "multiplier_net": 1.6213,
+   "balance_after_entry": 45.0656
+  }
+ ],
+ "latest_read": {
+  "window_open_ts": 1796491800,
+  "call_at": "2026-12-05T17:40:00.000Z",
+  "dir": "UP",
+  "lean_score": 0.008,
+  "lean_word": "a very slight lean",
+  "why": [
+   "Price is $718 above the 1-hour VWAP ($43,606), the average price weighted by volume — recent buyers are in profit",
+   "5-minute average is $203 above the 20-minute one (+0.461%), so the short trend points UP"
+  ],
+  "against": [
+   "RSI is 63 (neither stretched)"
+  ],
+  "btc_at_call": 44324,
+  "sage_open_ref": 44328.72,
+  "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
+  "strike_reading": "Price is $5 below the strike with 5:00 left: that is 0.0× the typical swing left (~$398) and 0.0 ATRs, so roughly a 50% chance of finishing below it (my rough estimate)",
+  "strike_chance_for_call": 0.5
+ },
+ "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-05T17:38:18.000Z",
+  "heartbeat": "2026-12-05T17:40:11.000Z",
   "pid": 467352
  },
- "updated_at": "2026-12-05T17:38:18.000Z"
+ "updated_at": "2026-12-05T17:40:11.000Z",
+ "series_info": {
+  "ticker": "KXBTC15M",
+  "title": "BTC 15 min",
+  "frequency": "fifteen_min",
+  "fee_type": "quadratic",
+  "settlement": "CF Benchmarks BRTI (60-second average)"
+ }
 }
