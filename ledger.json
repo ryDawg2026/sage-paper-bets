@@ -73,34 +73,73 @@
     "confidence_note": "Brier score of Sage's own 'roughly N% chance' estimate (0 = perfect, 1 = worst); null when his read gave no number. He gives no price-size forecast, so none is scored.",
     "coinbase_direction": "UP"
    }
+  },
+  {
+   "window_open_ts": 1796492700,
+   "ticker": "KXBTC15M-26DEC051300-00",
+   "title": "BTC price up in next 15 mins?",
+   "side": "NO",
+   "dir": "DOWN",
+   "call_at": "2026-12-05T17:55:00.000Z",
+   "placed_at": "2026-12-05T17:55:07.000Z",
+   "lag_after_call_s": 7,
+   "read": {
+    "window_open_ts": 1796492700,
+    "call_at": "2026-12-05T17:55:00.000Z",
+    "dir": "DOWN",
+    "lean_score": -0.22,
+    "lean_word": "a clear lean",
+    "why": [
+     "Price is $251 below the round-open price with 5:00 left (about 0.7× the typical swing left), roughly a 75% chance it finishes below it",
+     "Since this window opened (10 min ago) price moved −$251 from $44,694"
+    ],
+    "against": [
+     "Price is $503 above the 1-hour VWAP ($43,940), the average price weighted by volume — recent buyers are in profit"
+    ],
+    "btc_at_call": 44443,
+    "sage_open_ref": 44694.31,
+    "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
+    "strike_reading": "Price is $251 below the strike with 5:00 left: that is 0.7× the typical swing left (~$377) and 1.4 ATRs, so roughly a 75% chance of finishing below it (my rough estimate)",
+    "strike_chance_for_call": 0.75
+   },
+   "kalshi_open_ref": 44711.41,
+   "quote": {
+    "yes_bid": 0.09,
+    "yes_ask": 0.091,
+    "no_bid": 0.909,
+    "no_ask": 0.91,
+    "side_ask_size": 0.02
+   },
+   "status": "skipped",
+   "reason": "stake $5.00 cannot buy one contract at $0.91"
   }
  ],
  "latest_read": {
-  "window_open_ts": 1796491800,
-  "call_at": "2026-12-05T17:40:00.000Z",
-  "dir": "UP",
-  "lean_score": 0.008,
-  "lean_word": "a very slight lean",
+  "window_open_ts": 1796492700,
+  "call_at": "2026-12-05T17:55:00.000Z",
+  "dir": "DOWN",
+  "lean_score": -0.22,
+  "lean_word": "a clear lean",
   "why": [
-   "Price is $718 above the 1-hour VWAP ($43,606), the average price weighted by volume — recent buyers are in profit",
-   "5-minute average is $203 above the 20-minute one (+0.461%), so the short trend points UP"
+   "Price is $251 below the round-open price with 5:00 left (about 0.7× the typical swing left), roughly a 75% chance it finishes below it",
+   "Since this window opened (10 min ago) price moved −$251 from $44,694"
   ],
   "against": [
-   "RSI is 63 (neither stretched)"
+   "Price is $503 above the 1-hour VWAP ($43,940), the average price weighted by volume — recent buyers are in profit"
   ],
-  "btc_at_call": 44324,
-  "sage_open_ref": 44328.72,
+  "btc_at_call": 44443,
+  "sage_open_ref": 44694.31,
   "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
-  "strike_reading": "Price is $5 below the strike with 5:00 left: that is 0.0× the typical swing left (~$398) and 0.0 ATRs, so roughly a 50% chance of finishing below it (my rough estimate)",
-  "strike_chance_for_call": 0.5
+  "strike_reading": "Price is $251 below the strike with 5:00 left: that is 0.7× the typical swing left (~$377) and 1.4 ATRs, so roughly a 75% chance of finishing below it (my rough estimate)",
+  "strike_chance_for_call": 0.75
  },
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-05T17:46:37.000Z",
+  "heartbeat": "2026-12-05T17:55:07.000Z",
   "pid": 472132
  },
- "updated_at": "2026-12-05T17:46:37.000Z",
+ "updated_at": "2026-12-05T17:55:07.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
