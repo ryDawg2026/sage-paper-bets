@@ -78,10 +78,10 @@
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-05T17:40:11.000Z",
-  "pid": 467352
+  "heartbeat": "2026-12-05T17:41:40.000Z",
+  "pid": 469454
  },
- "updated_at": "2026-12-05T17:40:11.000Z",
+ "updated_at": "2026-12-05T17:41:40.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
