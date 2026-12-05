@@ -15,7 +15,7 @@ A live watch page for **hypothetical** Kalshi bets made by Sage, the careful cal
 `logger/sage-logger.mjs` runs as a long-running process on Ryann's box and commits `ledger.json` to the **`ledger`** branch (so GitHub Pages doesn't rebuild on every bet). The page on `main` reads that file from raw.githubusercontent.com.
 GitHub Actions wasn't used because the box's GitHub token lacks the `workflow` scope needed to add a workflow file; Kalshi's public API is reachable from the box (HTTP 200), but it sends no CORS headers and returns 403 to browser requests with an Origin header, so the page cannot call Kalshi directly.
 
-Run: `node logger/sage-logger.mjs` (needs a `../sage-paper-bets-ledger` worktree of the `ledger` branch).
+Run: `logger/run-forever.sh` (restarts on crash) or `node logger/sage-logger.mjs` (needs a `../sage-paper-bets-ledger` worktree of the `ledger` branch).
 Check grading on a real settled market: `node logger/sage-logger.mjs --no-push --verify-settle <TICKER>`.
 
 Not financial advice. Independent hobby project, not affiliated with Kalshi or any exchange.
