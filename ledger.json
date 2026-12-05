@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "simulation_only": true,
+ "started_at": "2026-12-05T17:38:18.000Z",
+ "started_ts": 1796492298,
+ "bankroll_start": 50,
+ "balance": 50,
+ "stake_rule": "Flat $5 per bet (or the whole balance if under $5), whole contracts only, bought at Kalshi's real ask at Sage's 10-minute call; the stake covers price + taker fee.",
+ "fee_model": "Kalshi taker fee from the July 7, 2026 fee schedule: round up(M x 0.07 x C x P x (1-P)) to $0.0001, M = series fee_multiplier from Kalshi's public series data. No settlement fee.",
+ "bets": [],
+ "latest_read": null,
+ "fee_multiplier": null,
+ "runner": {
+  "where": "box long-running process (GitHub Actions not used: see README)",
+  "heartbeat": "2026-12-05T17:38:18.000Z",
+  "pid": 467352
+ },
+ "updated_at": "2026-12-05T17:38:18.000Z"
+}
