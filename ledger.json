@@ -4,7 +4,7 @@
  "started_at": "2026-12-05T17:38:18.000Z",
  "started_ts": 1796492298,
  "bankroll_start": 50,
- "balance": 45.0656,
+ "balance": 53.0656,
  "stake_rule": "Flat $5 per bet (or the whole balance if under $5), whole contracts only, bought at Kalshi's real ask at Sage's 10-minute call; the stake covers price + taker fee.",
  "fee_model": "Kalshi taker fee from the July 7, 2026 fee schedule: round up(M x 0.07 x C x P x (1-P)) to $0.0001, M = series fee_multiplier from Kalshi's public series data. No settlement fee.",
  "bets": [
@@ -44,7 +44,7 @@
     "no_ask": 0.41,
     "side_ask_size": 3769.14
    },
-   "status": "pending",
+   "status": "won",
    "contracts": 8,
    "entry_price": 0.6,
    "cost": 4.8,
@@ -53,7 +53,26 @@
    "payout_if_win": 8,
    "multiplier_gross": 1.6667,
    "multiplier_net": 1.6213,
-   "balance_after_entry": 45.0656
+   "balance_after_entry": 45.0656,
+   "last_checked": "2026-12-05T17:45:40.000Z",
+   "settle_note": "waiting for Kalshi: status closed",
+   "result": "yes",
+   "kalshi_status": "finalized",
+   "settled_at": "2026-12-05T17:45:40.000Z",
+   "expiration_value": 44711.41,
+   "payout": 8,
+   "pnl": 3.0656,
+   "balance_after": 53.0656,
+   "accuracy": {
+    "direction_right": true,
+    "move_from_call_usd": 387.41,
+    "move_from_call_pct": 0.874,
+    "move_note": "Coinbase price at the call -> Kalshi settlement value (CF Benchmarks BRTI 60-second average); mixed sources",
+    "official_window_move_usd": 381.41,
+    "confidence_error": 0.25,
+    "confidence_note": "Brier score of Sage's own 'roughly N% chance' estimate (0 = perfect, 1 = worst); null when his read gave no number. He gives no price-size forecast, so none is scored.",
+    "coinbase_direction": "UP"
+   }
   }
  ],
  "latest_read": {
@@ -78,10 +97,10 @@
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-05T17:41:40.000Z",
+  "heartbeat": "2026-12-05T17:45:40.000Z",
   "pid": 469454
  },
- "updated_at": "2026-12-05T17:41:40.000Z",
+ "updated_at": "2026-12-05T17:45:40.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
