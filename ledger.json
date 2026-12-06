@@ -350,7 +350,7 @@
     "no_ask": 0.87,
     "side_ask_size": 4811.79
    },
-   "status": "pending",
+   "status": "lost",
    "contracts": 5,
    "entry_price": 0.87,
    "cost": 4.35,
@@ -359,7 +359,25 @@
    "payout_if_win": 5,
    "multiplier_gross": 1.1494,
    "multiplier_net": 1.1391,
-   "balance_after_entry": 44.0453
+   "balance_after_entry": 44.0453,
+   "last_checked": "2026-12-06T16:19:35.000Z",
+   "result": "yes",
+   "kalshi_status": "finalized",
+   "settled_at": "2026-12-06T16:19:35.000Z",
+   "expiration_value": 43479.56,
+   "payout": 0,
+   "pnl": -4.3896,
+   "balance_after": 44.0453,
+   "accuracy": {
+    "direction_right": false,
+    "move_from_call_usd": 171.57,
+    "move_from_call_pct": 0.3962,
+    "move_note": "Coinbase price at the call -> Kalshi settlement value (CF Benchmarks BRTI 60-second average); mixed sources",
+    "official_window_move_usd": 54.71,
+    "confidence_error": 0.4624,
+    "confidence_note": "Brier score of Sage's own 'roughly N% chance' estimate (0 = perfect, 1 = worst); null when his read gave no number. He gives no price-size forecast, so none is scored.",
+    "coinbase_direction": null
+   }
   }
  ],
  "latest_read": {
@@ -384,10 +402,10 @@
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-06T01:55:09.000Z",
+  "heartbeat": "2026-12-06T16:19:35.000Z",
   "pid": 472132
  },
- "updated_at": "2026-12-06T01:55:09.000Z",
+ "updated_at": "2026-12-06T16:19:35.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
