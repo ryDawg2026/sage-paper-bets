@@ -490,6 +490,12 @@
    "multiplier_gross": 1.2658,
    "multiplier_net": 1.2475,
    "balance_after_entry": 40.8891
+  },
+  {
+   "window_open_ts": 1796593500,
+   "call_at": "2026-12-06T21:55:00.000Z",
+   "status": "skipped",
+   "reason": "no bet by minute 13: logger was not running at the 10-minute mark"
   }
  ],
  "latest_read": {
@@ -514,10 +520,10 @@
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-06T17:10:08.000Z",
+  "heartbeat": "2026-12-06T21:58:27.000Z",
   "pid": 472132
  },
- "updated_at": "2026-12-06T17:10:08.000Z",
+ "updated_at": "2026-12-06T21:58:27.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
