@@ -4,7 +4,7 @@
  "started_at": "2026-12-05T17:38:18.000Z",
  "started_ts": 1796492298,
  "bankroll_start": 50,
- "balance": 46.8891,
+ "balance": 41.9682,
  "stake_rule": "Flat $5 per bet (or the whole balance if under $5), whole contracts only, bought at Kalshi's real ask at Sage's 10-minute call; the stake covers price + taker fee.",
  "fee_model": "Kalshi taker fee from the July 7, 2026 fee schedule: round up(M x 0.07 x C x P x (1-P)) to $0.0001, M = series fee_multiplier from Kalshi's public series data. No settlement fee.",
  "bets": [
@@ -514,34 +514,81 @@
    "call_at": "2026-12-06T21:55:00.000Z",
    "status": "skipped",
    "reason": "no bet by minute 13: logger was not running at the 10-minute mark"
+  },
+  {
+   "window_open_ts": 1796660100,
+   "ticker": "KXBTC15M-26DEC071130-30",
+   "title": "BTC price up in next 15 mins?",
+   "side": "NO",
+   "dir": "DOWN",
+   "call_at": "2026-12-07T16:25:00.000Z",
+   "placed_at": "2026-12-07T16:27:02.000Z",
+   "lag_after_call_s": 122,
+   "read": {
+    "window_open_ts": 1796660100,
+    "call_at": "2026-12-07T16:25:00.000Z",
+    "dir": "DOWN",
+    "lean_score": -0.169,
+    "lean_word": "a modest lean",
+    "why": [
+     "Price is $101 below the round-open price with 5:00 left (about 0.5× the typical swing left), roughly a 69% chance it finishes below it",
+     "Last 5 minutes: −$224 (−0.47%)"
+    ],
+    "against": [
+     "The last 2 closed minutes moved +$18 versus −$216 in the 2 before, so momentum is shifting UP"
+    ],
+    "btc_at_call": 47721.59,
+    "sage_open_ref": 47822.36,
+    "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
+    "strike_reading": "Price is $101 below the strike with 5:00 left: that is 0.5× the typical swing left (~$206) and 0.9 ATRs, so roughly a 69% chance of finishing below it (my rough estimate)",
+    "strike_chance_for_call": 0.69
+   },
+   "kalshi_open_ref": 47853.01,
+   "quote": {
+    "yes_bid": 0.017,
+    "yes_ask": 0.018,
+    "no_bid": 0.982,
+    "no_ask": 0.983,
+    "side_ask_size": 2112.09
+   },
+   "status": "pending",
+   "contracts": 5,
+   "entry_price": 0.983,
+   "cost": 4.915,
+   "fee": 0.0059,
+   "amount_bet": 4.9209,
+   "payout_if_win": 5,
+   "multiplier_gross": 1.0173,
+   "multiplier_net": 1.0161,
+   "balance_after_entry": 41.9682
   }
  ],
  "latest_read": {
-  "window_open_ts": 1796576400,
-  "call_at": "2026-12-06T17:10:00.000Z",
-  "dir": "UP",
-  "lean_score": 0.258,
-  "lean_word": "a clear lean",
+  "window_open_ts": 1796660100,
+  "call_at": "2026-12-07T16:25:00.000Z",
+  "dir": "DOWN",
+  "lean_score": -0.169,
+  "lean_word": "a modest lean",
   "why": [
-   "Price is $107 above the round-open price with 5:00 left (about 0.7× the typical swing left), roughly a 77% chance it finishes above it",
-   "Last 5 minutes: +$159 (+0.34%)"
+   "Price is $101 below the round-open price with 5:00 left (about 0.5× the typical swing left), roughly a 69% chance it finishes below it",
+   "Last 5 minutes: −$224 (−0.47%)"
   ],
   "against": [
-   "Price is 1.9 standard deviations above its 30-minute average ($46,653), which tends to snap back"
+   "The last 2 closed minutes moved +$18 versus −$216 in the 2 before, so momentum is shifting UP"
   ],
-  "btc_at_call": 46769.79,
-  "sage_open_ref": 46662.62,
+  "btc_at_call": 47721.59,
+  "sage_open_ref": 47822.36,
   "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
-  "strike_reading": "Price is $107 above the strike with 5:00 left: that is 0.7× the typical swing left (~$148) and 1.4 ATRs, so roughly a 77% chance of finishing above it (my rough estimate)",
-  "strike_chance_for_call": 0.77
+  "strike_reading": "Price is $101 below the strike with 5:00 left: that is 0.5× the typical swing left (~$206) and 0.9 ATRs, so roughly a 69% chance of finishing below it (my rough estimate)",
+  "strike_chance_for_call": 0.69
  },
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-06T21:58:30.000Z",
+  "heartbeat": "2026-12-07T16:27:02.000Z",
   "pid": 472132
  },
- "updated_at": "2026-12-06T21:58:30.000Z",
+ "updated_at": "2026-12-07T16:27:02.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
