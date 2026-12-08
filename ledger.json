@@ -4,7 +4,7 @@
  "started_at": "2026-12-05T17:38:18.000Z",
  "started_ts": 1796492298,
  "bankroll_start": 50,
- "balance": 42.5635,
+ "balance": 38.2688,
  "stake_rule": "Flat $5 per bet (or the whole balance if under $5), whole contracts only, bought at Kalshi's real ask at Sage's 10-minute call; the stake covers price + taker fee.",
  "fee_model": "Kalshi taker fee from the July 7, 2026 fee schedule: round up(M x 0.07 x C x P x (1-P)) to $0.0001, M = series fee_multiplier from Kalshi's public series data. No settlement fee.",
  "bets": [
@@ -644,34 +644,81 @@
     "confidence_note": "Brier score of Sage's own 'roughly N% chance' estimate (0 = perfect, 1 = worst); null when his read gave no number. He gives no price-size forecast, so none is scored.",
     "coinbase_direction": "UP"
    }
+  },
+  {
+   "window_open_ts": 1796756400,
+   "ticker": "KXBTC15M-26DEC081415-15",
+   "title": "BTC price up in next 15 mins?",
+   "side": "YES",
+   "dir": "UP",
+   "call_at": "2026-12-08T19:10:00.000Z",
+   "placed_at": "2026-12-08T19:10:41.000Z",
+   "lag_after_call_s": 41,
+   "read": {
+    "window_open_ts": 1796756400,
+    "call_at": "2026-12-08T19:10:00.000Z",
+    "dir": "UP",
+    "lean_score": 0.295,
+    "lean_word": "a clear lean",
+    "why": [
+     "Price is $67 above the round-open price with 5:00 left (about 0.7× the typical swing left), roughly a 76% chance it finishes above it",
+     "Price is $175 above the 1-hour VWAP ($47,485), the average price weighted by volume — recent buyers are in profit"
+    ],
+    "against": [
+     "Price is 2.4 standard deviations above its 30-minute average ($47,568), which tends to snap back"
+    ],
+    "btc_at_call": 47659.36,
+    "sage_open_ref": 47592.59,
+    "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
+    "strike_reading": "Price is $67 above the strike with 5:00 left: that is 0.7× the typical swing left (~$96) and 1.1 ATRs, so roughly a 76% chance of finishing above it (my rough estimate)",
+    "strike_chance_for_call": 0.76
+   },
+   "kalshi_open_ref": 47575.74,
+   "quote": {
+    "yes_bid": 0.84,
+    "yes_ask": 0.85,
+    "no_bid": 0.15,
+    "no_ask": 0.16,
+    "side_ask_size": 838.53
+   },
+   "status": "pending",
+   "contracts": 5,
+   "entry_price": 0.85,
+   "cost": 4.25,
+   "fee": 0.0447,
+   "amount_bet": 4.2947,
+   "payout_if_win": 5,
+   "multiplier_gross": 1.1765,
+   "multiplier_net": 1.1642,
+   "balance_after_entry": 38.2688
   }
  ],
  "latest_read": {
-  "window_open_ts": 1796661000,
-  "call_at": "2026-12-07T16:40:00.000Z",
-  "dir": "DOWN",
-  "lean_score": -0.125,
-  "lean_word": "a modest lean",
+  "window_open_ts": 1796756400,
+  "call_at": "2026-12-08T19:10:00.000Z",
+  "dir": "UP",
+  "lean_score": 0.295,
+  "lean_word": "a clear lean",
   "why": [
-   "Price is $59 below the round-open price with 5:00 left (about 0.3× the typical swing left), roughly a 62% chance it finishes below it",
-   "Price is $315 below the 1-hour VWAP ($47,669), the average price weighted by volume — recent buyers are under water"
+   "Price is $67 above the round-open price with 5:00 left (about 0.7× the typical swing left), roughly a 76% chance it finishes above it",
+   "Price is $175 above the 1-hour VWAP ($47,485), the average price weighted by volume — recent buyers are in profit"
   ],
   "against": [
-   "Price is 0.2 ATR above the 1-hour low ($47,336): support close below"
+   "Price is 2.4 standard deviations above its 30-minute average ($47,568), which tends to snap back"
   ],
-  "btc_at_call": 47354.2,
-  "sage_open_ref": 47413.16,
+  "btc_at_call": 47659.36,
+  "sage_open_ref": 47592.59,
   "price_source": "Coinbase BTC-USD 1-minute candles (same feed as Pulse Board 4)",
-  "strike_reading": "Price is $59 below the strike with 5:00 left: that is 0.3× the typical swing left (~$186) and 0.6 ATRs, so roughly a 62% chance of finishing below it (my rough estimate)",
-  "strike_chance_for_call": 0.62
+  "strike_reading": "Price is $67 above the strike with 5:00 left: that is 0.7× the typical swing left (~$96) and 1.1 ATRs, so roughly a 76% chance of finishing above it (my rough estimate)",
+  "strike_chance_for_call": 0.76
  },
  "fee_multiplier": 1,
  "runner": {
   "where": "box long-running process (GitHub Actions not used: see README)",
-  "heartbeat": "2026-12-08T19:06:45.000Z",
+  "heartbeat": "2026-12-08T19:10:41.000Z",
   "pid": 472132
  },
- "updated_at": "2026-12-08T19:06:45.000Z",
+ "updated_at": "2026-12-08T19:10:41.000Z",
  "series_info": {
   "ticker": "KXBTC15M",
   "title": "BTC 15 min",
